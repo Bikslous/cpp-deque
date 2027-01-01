@@ -7,24 +7,24 @@ template<class T, class Comp>
 std::deque<T> Merge(const std::deque<T>& half1, const std::deque<T>& half2, const Comp& comparator) {
     // Реализуйте слияние, используя компаратор.
     std::deque<T> result;
-    std::size_t i {};
-    std::size_t j {};
-    while (i < half1.size() && j < half2.size() ) {
-        if (comparator(half2[j],half1[i])) {
-            result.push_back(half2[j]);
-            ++j;
+    auto it1 = half1.begin();
+    auto it2 = half2.begin();
+    while (it1 != half1.end() && it2 != half2.end() ) {
+        if (comparator(*it2,*it1)) {
+            result.push_back(*it2);
+            ++it2;
         } else {
-            result.push_back(half1[i]);
-            ++i;
+            result.push_back(*it1);
+            ++it1;
         }
     }
-        while (i < half1.size()) {
-            result.push_back(half1[i]);
-            ++i;
+        while (it1 != half1.end()) {
+            result.push_back(*it1);
+            ++it1;
         }
-        while (j < half2.size()) {
-            result.push_back(half2[j]);
-            ++j;
+        while (it2 != half2.end()) {
+            result.push_back(*it2);
+            ++it2;
         }
     return result;
 }

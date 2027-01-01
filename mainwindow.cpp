@@ -9,6 +9,7 @@
 #include <string>
 #include <algorithm>
 #include <random>
+#include <functional>
 
  static std::deque<std::string> tea {
     "Чай Лунцзин",
@@ -87,9 +88,6 @@ MainWindow::MainWindow(QWidget *parent)
         ui->btn_inc_iterator->setEnabled(!is_begin);
         ui->btn_erase->setEnabled(!is_end);
         ui->btn_edit->setEnabled(!is_end);
-
-        //отображаем позицию(по условию есть а в видео нет)
-        //ui->txt_position->setText(QString::numbers(index));
 
         //отображаем значение элемента
         if (!is_end) {
@@ -279,9 +277,7 @@ MainWindow::MainWindow(QWidget *parent)
     }
 
     void MainWindow::on_btn_merge_sort_clicked(){
-        auto comparator = [] (const std::string& a, const std::string& b) {
-            return a < b;
-        };
+        auto comparator = std::less<std::string>{};
 
         deque_model_.items = MergeSort (deque_model_.items, comparator);
         deque_model_.iterator = deque_model_.items.begin();
